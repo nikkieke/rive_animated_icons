@@ -16,7 +16,8 @@ This package provides rive animated icons that can be customized to suit your pr
 
 
 ## Icons Sample ⬇️
-<img width="800" height="339" alt="rac-demo" src="https://github.com/user-attachments/assets/ac29afa5-af93-4633-a736-d8a9659c008d" />
+<img width="598" height="278" alt="updated-rive-icon-demo-1" src="https://github.com/user-attachments/assets/e8710cb3-4f37-4dea-a059-29418f29b967" />
+
 
 
 
