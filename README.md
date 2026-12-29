@@ -107,7 +107,7 @@ RiveAnimatedIconPanel(
 - If a Rive animation is set to loop and is scrolled off-screen, you can disable the loop to stop the animation and conserve resources while it's not visible. Similarly, you can re-enable the loop when the animation comes back into view.
 
 ## Web performance ⚠️
-> **On web, keep about 8 icons per `RiveAnimatedIconPanel`.** Android and iOS are not affected.
+> **On web, when loading many icons at once, keep about 8 icons per `RiveAnimatedIconPanel`.** Android and iOS are not affected.
 
 While any icon in a panel animates, the whole panel is redrawn, including idle icons. On web each icon costs a few milliseconds per redraw, so a panel with many icons stutters when one of them is hovered, tapped or looping.
 
