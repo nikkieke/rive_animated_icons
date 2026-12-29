@@ -15,6 +15,10 @@ class RiveIconWidget extends StatefulWidget {
   final RiveAnimatedIcon widget;
   final RiveAsset icon;
 
+  /// Tests set this to [Factory.flutter], as [Factory.rive] needs a GPU.
+  @visibleForTesting
+  static Factory riveFactory = Factory.rive;
+
   @override
   State<RiveIconWidget> createState() => _RiveIconWidgetState();
 }
@@ -29,12 +33,18 @@ class _RiveIconWidgetState extends State<RiveIconWidget> {
     _init();
   }
 
+  @override
+  void dispose() {
+    widget.icon.cancelPause();
+    super.dispose();
+  }
+
   Future<void> _init() async {
     try {
       await RiveNative.init();
       _fileLoader ??= FileLoader.fromAsset(
         widget.icon.src,
-        riveFactory: Factory.flutter,
+        riveFactory: RiveIconWidget.riveFactory,
       );
       if (mounted) setState(() => _initialized = true);
     } catch (error, stackTrace) {
@@ -69,7 +79,10 @@ class _RiveIconWidgetState extends State<RiveIconWidget> {
         },
         onLoaded: (state) {
           final vmi = state.viewModelInstance;
-          widget.icon.viewModelInstance = vmi;
+          widget.icon
+            ..viewModelInstance = vmi
+            ..controller = state.controller
+            ..play(loop: widget.widget.loopAnimation);
           vmi?.color('color')?.value = widget.widget.color;
           // -1 compensates for the border already drawn
           // so `strokeWidth` matches the visible stroke.
@@ -77,7 +90,10 @@ class _RiveIconWidgetState extends State<RiveIconWidget> {
           vmi?.boolean('active')?.value = widget.widget.loopAnimation;
         },
         builder: (context, state) => switch (state) {
-          RiveLoaded(:final controller) => RiveWidget(controller: controller),
+          RiveLoaded(:final controller) => RiveWidget(
+              controller: controller,
+              useSharedTexture: RiveSharedTexture.of(context) != null,
+            ),
           _ => const SizedBox.shrink(),
         },
       ),

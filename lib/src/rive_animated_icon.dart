@@ -6,13 +6,14 @@ class RiveAnimatedIcon extends StatefulWidget {
   const RiveAnimatedIcon({
     required this.riveIcon,
     super.key,
+    this.style = RiveIconStyle.stroke,
     this.height = 20,
     this.width = 20,
     this.strokeWidth = 2,
     this.color = Colors.black,
     this.onTap,
     this.onHover,
-    this.loopAnimation = true,
+    this.loopAnimation = false,
     this.splashColor = Colors.transparent,
     this.splashFactory = InkSplash.splashFactory,
     this.mouseCursor = SystemMouseCursors.click,
@@ -35,6 +36,10 @@ class RiveAnimatedIcon extends StatefulWidget {
   /// [riveIcon] is for rendering rive animated icon with respect to the passed icon.
   /// it's a required parameter for [RiveAnimatedIcon]
   final RiveIcon riveIcon;
+
+  /// [style] is for rendering the stroke or filled variant of [riveIcon].
+  /// Default Value: [RiveIconStyle.stroke]
+  final RiveIconStyle style;
 
   /// [onTap] is a callback which is sent by user and it's used to perform actions on tap.
   /// it's an optional parameter for [RiveAnimatedIcon]
@@ -87,14 +92,15 @@ class _RiveAnimatedIconState extends State<RiveAnimatedIcon> {
   @override
   void initState() {
     super.initState();
-    _icon = widget.riveIcon.getRiveAsset();
+    _icon = widget.riveIcon.getRiveAsset(style: widget.style);
   }
 
   @override
   void didUpdateWidget(covariant RiveAnimatedIcon oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.riveIcon != oldWidget.riveIcon) {
-      _icon = widget.riveIcon.getRiveAsset();
+    if (widget.riveIcon != oldWidget.riveIcon ||
+        widget.style != oldWidget.style) {
+      _icon = widget.riveIcon.getRiveAsset(style: widget.style);
     }
   }
 
@@ -112,7 +118,9 @@ class _RiveAnimatedIconState extends State<RiveAnimatedIcon> {
           splashFactory: widget.splashFactory,
           mouseCursor: widget.mouseCursor,
           onTap: () {
-            icon.viewModelInstance?.boolean('active')?.value = true;
+            icon
+              ..play(loop: widget.loopAnimation)
+              ..viewModelInstance?.boolean('active')?.value = true;
             Future.delayed(const Duration(seconds: 1), () {
               if (mounted) {
                 icon.viewModelInstance?.boolean('active')?.value = false;
@@ -121,7 +129,9 @@ class _RiveAnimatedIconState extends State<RiveAnimatedIcon> {
             widget.onTap?.call();
           },
           onHover: (value) {
-            icon.viewModelInstance?.boolean('active')?.value = value;
+            icon
+              ..play(loop: widget.loopAnimation)
+              ..viewModelInstance?.boolean('active')?.value = value;
             if (value) {
               Future.delayed(const Duration(seconds: 1), () {
                 if (mounted) {
@@ -131,7 +141,11 @@ class _RiveAnimatedIconState extends State<RiveAnimatedIcon> {
             }
             widget.onHover?.call(value);
           },
-          child: RiveIconWidget(widget: widget, icon: icon),
+          child: RiveIconWidget(
+            key: ValueKey(icon.artboard),
+            widget: widget,
+            icon: icon,
+          ),
         ),
       ),
     );

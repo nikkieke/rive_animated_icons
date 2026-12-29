@@ -28,6 +28,7 @@ This package provides rive animated icons that can be customized to suit your pr
 
 RiveAnimatedIcon(
     riveIcon: RiveIcon.home,
+    style: RiveIconStyle.filled,
     width: 50,
     height: 50,
     color: Colors.green,
@@ -46,6 +47,9 @@ RiveAnimatedIcon(
 This parameter is used to define the icon type from the RiveIcon enum
 
 ## Optional parameters
+
+#### style:
+This parameter is used to choose between the stroke (`RiveIconStyle.stroke`, default) and filled (`RiveIconStyle.filled`) variant of the icon
 
 #### width:
 This parameter is used to set the icon width
@@ -69,7 +73,7 @@ This callback is set by the user to perform actions onHover
 This parameter is used to set icon splash color
 
 #### strokeWidth:
-This parameter is used to set icon stroke width
+This parameter is used to set icon stroke width (applies to the stroke style)
 
 #### splashFactory:
 This parameter is used to set icon splashFactory
@@ -87,8 +91,28 @@ When this parameter is set to `true` it disables all interactive features of the
 
 
 ## Best practices 🙌
+- `RiveAnimatedIconPanel` is optional. It is useful when you need to show many icons at once. This is so that they share a single render texture.
+
+
+```dart
+RiveAnimatedIconPanel(
+  child: Wrap(
+    children: [
+      RiveAnimatedIcon(riveIcon: RiveIcon.home),
+      RiveAnimatedIcon(riveIcon: RiveIcon.bell, style: RiveIconStyle.filled),
+    ],
+  ),
+)
+```
 - If a Rive animation is set to loop and is scrolled off-screen, you can disable the loop to stop the animation and conserve resources while it's not visible. Similarly, you can re-enable the loop when the animation comes back into view.
 
+## Web performance ⚠️
+> **On web, when loading many icons at once, keep about 8 icons per `RiveAnimatedIconPanel`.** Android and iOS are not affected.
+
+While any icon in a panel animates, the whole panel is redrawn, including idle icons. On web each icon costs a few milliseconds per redraw, so a panel with many icons stutters when one of them is hovered, tapped or looping.
+
+- For large icon grids on web, split the icons into several small panels (see the [example](example/lib/main.dart)).
+- Without a panel, each icon uses its own WebGL context. Browsers allow about 16 per page, so beyond that icons render blank.
 
 ## License 📝
 Rive Animated Icons is [MIT-licensed](https://github.com/nikkieke/rive_animated_icons/edit/main/LICENSE)

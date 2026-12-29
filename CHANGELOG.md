@@ -1,3 +1,12 @@
+## 2.2.0
+* Added filled variants for all icons
+* Added style param to RiveAnimatedIcon to choose between RiveIconStyle.stroke (default) and RiveIconStyle.filled
+* Fixed icon not reloading when riveIcon changes on a mounted RiveAnimatedIcon
+* Switched to the Rive renderer so filled icons render correctly
+* Added RiveAnimatedIconPanel. Icons inside it draw to a shared texture for smoother animations
+* Icons now pause their state machine when idle instead of redrawing every frame
+
+
 ## 2.1.1
 * Fixed a bug where tap/hover animations would silently stop working after any rebuild of a widget above RiveAnimatedIcon in the tree
 * Added semanticLabel param to RiveAnimatedIcon for accessibility, falling back to the icon's built-in title when not provided
