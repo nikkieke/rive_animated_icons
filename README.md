@@ -86,9 +86,7 @@ This parameter is used to set icon mouseCursor when hovered
 When this parameter is set to `true` it disables all interactive features of the icon
 
 ## Animated Icon stroke width sample ⬇️
-
-
-![InShot_20240613_203645913](https://github.com/nikkieke/rive_animated_icons/assets/95222620/0467daca-3c9d-425a-92ca-6ef1976749cf)
+<img width="300" height="300" alt="updated-rive-icon-demo-1" src="https://github.com/nikkieke/rive_animated_icons/assets/95222620/0467daca-3c9d-425a-92ca-6ef1976749cf" />
 
 
 ## Best practices 🙌
